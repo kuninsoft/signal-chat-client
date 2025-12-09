@@ -1,0 +1,79 @@
+@use './colors.scss' as *;
+
+.chatroom-selection {
+  width: 100%;
+  margin-left: 10px;
+  margin-right: 10px;
+
+  .selection-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  #room-select {
+    width: 100%;
+  }
+
+  .btn-wrapper {
+    width: 100%;
+    margin-top: 8px;
+    
+    display: flex;
+
+    gap: 8px;
+
+    button {
+      flex: 1;
+    }
+  }
+
+  .create-chatroom-modal {
+    position: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.3);
+
+    .modal-content {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+      padding: 20px 15px;
+      border-radius: 10px;
+
+      background-color: $border-dark;
+
+      #room-input {
+        width: 100%;
+      }
+      
+      h3 {
+        margin-bottom: 10px;
+      }
+
+      @media screen and (min-width: 768px) {
+        width: 40%;
+
+        h3 {
+          font-size: 1.5em;
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    width: 40%;
+  }
+}

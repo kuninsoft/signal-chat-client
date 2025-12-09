@@ -3,6 +3,8 @@ import { useChatConnection } from './useChatConnection';
 import MessageList from './MessageList';
 import ChatInput from './ChatInput';
 
+import '../../styles/chat.scss';
+
 interface ChatComponentProps {
     username: string;
     chatroom: string;
@@ -15,6 +17,11 @@ export default function ChatComponent({ username, chatroom, onLeave }: ChatCompo
 
     return (
         <div className="chat-component">
+            <section className="chat-header">
+                <h2>#<span>{chatroom}</span></h2>
+                <button id="leave-btn" className="secondary" onClick={onLeave}>Leave</button>
+            </section>
+
             <MessageList messages={messages} />
 
             <ChatInput value={messageText} 
@@ -23,8 +30,6 @@ export default function ChatComponent({ username, chatroom, onLeave }: ChatCompo
                     sendMessage(messageText);
                     setMessageText('');
                 }} />
-
-            <button id="leave-btn" onClick={onLeave}>Leave</button>
         </div>
     );
 }

@@ -1,0 +1,79 @@
+@use './colors.scss' as *;
+
+.chat-component {
+    width: 100%;
+    height: 70%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 10px;
+
+    .chat-header {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    h2 {
+        text-align: center;
+        color: $text-disabled;
+
+        span {
+            color: $text-light;
+        }
+    }
+
+    .msg-root {
+        flex: 1;
+
+        background-color: rgb(20, 20, 20);
+        border-radius: 10px;
+
+        padding: 15px;
+
+        .room-msg {
+            text-align: center;
+            font-size: 0.8em;
+            color: $text-disabled;
+
+            .event-user {
+                color: $text-light;
+                font-weight: bold;
+            }
+        }
+
+        .user-msg {
+            .msg-username {
+                color: $accent;
+                font-weight: bold;
+            }
+        }
+    }
+
+    .chat-input {
+        display: grid;
+        gap: 4px;
+        grid-template-columns: 4fr 1fr;
+    }
+
+    @media screen and (min-width: 768px) {
+        width: 60%;
+
+        .chat-header {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .chat-input {
+            grid-template-columns: 5fr 1fr;
+        }
+    }
+
+    @media screen and (max-height: 400px) {
+        align-self: start;
+    }
+}

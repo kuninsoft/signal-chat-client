@@ -1,4 +1,5 @@
 import { useState } from "react";
+import '../../styles/username-selection.scss'
 
 interface UsernameSelectionProps {
     onComplete: (username: string) => void;
@@ -12,11 +13,12 @@ export default function UsernameSelection({ onComplete }: UsernameSelectionProps
             <h2>Pick a username:</h2>
 
             <input type="text" 
-                   name="username" 
+                   id="username-input" 
                    value={username}
                    onChange={(e) => setUsername(e.target.value)} />
 
-            <button onClick={() => onComplete(username!)} 
+            <button id="username-btn"
+                    onClick={() => onComplete(username!)} 
                     disabled={!username}>
                 Let's Go
             </button>

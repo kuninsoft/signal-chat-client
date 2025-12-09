@@ -8,7 +8,7 @@ export function useChatConnection(username: string, chatroom: string) {
 
     useEffect(() => {
         const conn = new signalR.HubConnectionBuilder()
-            .withUrl("http://localhost:5047/chat")
+            .withUrl("/chat")
             .build();
 
         conn.on("OnRoomEvent", (event: RoomEvent) => {
