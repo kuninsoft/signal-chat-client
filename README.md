@@ -1,5 +1,7 @@
 # Signal Chat Frontend
 
+You can try it here (full-stack deployment): https://signal-chat-geftetg5hmeugadb.westeurope-01.azurewebsites.net/
+
 A lightweight web client for a real-time messenger application. Built with React and connected to an ASP.NET Core backend through SignalR. The focus of the project is clean UI, responsive UX, and smooth real-time communication.
 
 ## Features
